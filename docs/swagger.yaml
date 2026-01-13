@@ -1,0 +1,75 @@
+basePath: /
+info:
+  contact: {}
+  description: Admin API điều khiển DST server
+  title: DST Admin API
+  version: "1.0"
+paths:
+  /admin/dst/announce:
+    get:
+      parameters:
+      - description: Message
+        in: query
+        name: msg
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Gửi announce message
+      tags:
+      - DST
+  /admin/dst/player_count:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Số người chơi online
+      tags:
+      - DST
+  /admin/dst/players:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Danh sách player online
+      tags:
+      - DST
+  /admin/dst/status:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Trạng thái server
+      tags:
+      - DST
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: X-API-Key
+    type: apiKey
+swagger: "2.0"
